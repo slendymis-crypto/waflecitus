@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaufre Douceur - Menú</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);
+            color: #2e7d32;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animación de fondo */
+        .animated-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        /* Destellos dorados */
+        .golden-sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, #ffd700 0%, #ffed4e 30%, rgba(255, 215, 0, 0.6) 60%, transparent 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 15px #ffd700, 0 0 30px #ffd700, 0 0 45px rgba(255, 215, 0, 0.5);
+            animation: sparkle 4s infinite ease-in-out;
+        }
+
+        .sparkle1 {
+            top: 20%;
+            left: 15%;
+            animation-delay: 0s;
+        }
+
+        .sparkle2 {
+            top: 45%;
+            right: 20%;
+            animation-delay: 0.5s;
+        }
+
+        .sparkle3 {
+            bottom: 30%;
+            left: 25%;
+            animation-delay: 1s;
+        }
+
+        .sparkle4 {
+            top: 60%;
+            right: 35%;
+            animation-delay: 1.5s;
+        }
+
+        .sparkle5 {
+            top: 15%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .sparkle6 {
+            bottom: 20%;
+            right: 15%;
+            animation-delay: 2.5s;
+        }
+
+        .sparkle7 {
+            top: 35%;
+            left: 50%;
+            animation-delay: 0.8s;
+        }
+
+        .sparkle8 {
+            bottom: 45%;
+            left: 40%;
+            animation-delay: 1.8s;
+        }
+
+        .sparkle9 {
+            top: 70%;
+            left: 60%;
+            animation-delay: 0.3s;
+        }
+
+        .sparkle10 {
+            top: 25%;
+            right: 45%;
+            animation-delay: 2.2s;
+        }
+
+        .sparkle11 {
+            top: 50%;
+            left: 30%;
+            animation-delay: 0.7s;
+        }
+
+        .sparkle12 {
+            bottom: 40%;
+            right: 25%;
+            animation-delay: 1.3s;
+        }
+
+        .sparkle13 {
+            top: 80%;
+            left: 20%;
+            animation-delay: 2.7s;
+        }
+
+        .sparkle14 {
+            top: 40%;
+            right: 50%;
+            animation-delay: 1.9s;
+        }
+
+        .sparkle15 {
+            bottom: 15%;
+            left: 50%;
+            animation-delay: 0.4s;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0) translateY(0) rotate(0deg);
+            }
+            25% {
+                opacity: 0.8;
+                transform: scale(1.2) translateY(-15px) rotate(90deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.8) translateY(-30px) rotate(180deg);
+            }
+            75% {
+                opacity: 0.8;
+                transform: scale(1.2) translateY(-15px) rotate(270deg);
+            }
+        }
+
+        /* Plantas animadas */
+        .plant {
+            position: absolute;
+            width: 80px;
+            height: 120px;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .plant1 {
+            bottom: -20px;
+            left: 5%;
+            animation: sway 8s infinite ease-in-out;
+            animation-delay: 0s;
+        }
+
+        .plant2 {
+            bottom: -20px;
+            right: 8%;
+            animation: sway 10s infinite ease-in-out;
+            animation-delay: 2s;
+        }
+
+        .plant3 {
+            bottom: -20px;
+            left: 35%;
+            animation: sway 9s infinite ease-in-out;
+            animation-delay: 1s;
+        }
+
+        .plant4 {
+            bottom: -20px;
+            right: 30%;
+            animation: sway 11s infinite ease-in-out;
+            animation-delay: 3s;
+        }
+
+        .plant5 {
+            bottom: -20px;
+            left: 60%;
+            animation: sway 7s infinite ease-in-out;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes sway {
+            0%, 100% {
+                transform: translateX(0) rotate(0deg);
+            }
+            25% {
+                transform: translateX(10px) rotate(2deg);
+            }
+            50% {
+                transform: translateX(0) rotate(0deg);
+            }
+            75% {
+                transform: translateX(-10px) rotate(-2deg);
+            }
+        }
+
+        .plant::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #2e7d32 0%, #4caf50 50%, #66bb6a 100%);
+            clip-path: polygon(50% 0%, 0% 100%, 20% 100%, 50% 30%, 80% 100%, 100% 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        }
+
+        .plant::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 40px;
+            background: #558b2f;
+            border-radius: 4px;
+        }
+
+        .shape1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape2 {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 5s;
+        }
+
+        .shape3 {
+            width: 250px;
+            height: 250px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 10s;
+        }
+
+        .shape4 {
+            width: 180px;
+            height: 180px;
+            top: 30%;
+            right: 30%;
+            animation-delay: 15s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translate(50px, -50px) rotate(90deg);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translate(-30px, 30px) rotate(180deg);
+                opacity: 0.4;
+            }
+            75% {
+                transform: translate(40px, 40px) rotate(270deg);
+                opacity: 0.6;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(46, 125, 50, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            max-width: 400px;
+            width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease-out;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4em;
+            font-weight: 700;
+            color: #1b5e20;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: fadeInDown 1s ease-out 0.2s both;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5em;
+            font-weight: 400;
+            color: #558b2f;
+            font-style: italic;
+            animation: fadeInDown 1s ease-out 0.4s both;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-bottom: 50px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(46, 125, 50, 0.2);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Interior Section */
+        .interior-section {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .interior-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            font-weight: 600;
+            color: #1b5e20;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .interior-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(46, 125, 50, 0.2);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .interior-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            font-size: 3.5em;
+            font-weight: 600;
+            color: #1b5e20;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ffd700, transparent);
+            border-radius: 2px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(46, 125, 50, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInUp 0.6s ease-out;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(46, 125, 50, 0.4);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .menu-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .menu-item-content {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .menu-item-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8em;
+            font-weight: 600;
+            color: #1b5e20;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .menu-item-description {
+            font-family: 'Lato', sans-serif;
+            font-size: 1em;
+            color: #558b2f;
+            line-height: 1.6;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .menu-item-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5em;
+            font-weight: 600;
+            color: #ffd700;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Bebidas Section */
+        .bebidas-section {
+            margin-bottom: 50px;
+        }
+
+        .bebidas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .bebida-item {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(46, 125, 50, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInUp 0.6s ease-out;
+            cursor: pointer;
+        }
+
+        .bebida-item:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(46, 125, 50, 0.4);
+        }
+
+        .bebida-item img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .bebida-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .bebida-item-content {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .bebida-item-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8em;
+            font-weight: 600;
+            color: #1b5e20;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .bebida-item-description {
+            font-family: 'Lato', sans-serif;
+            font-size: 1em;
+            color: #558b2f;
+            line-height: 1.6;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .bebida-item-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5em;
+            font-weight: 600;
+            color: #ffd700;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Contact Buttons */
+        .contact-buttons {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            animation: pulse 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .contact-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .contact-btn:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .contact-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .email-btn {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer */
+        /* Contact Form Section */
+        .contact-form-section {
+            margin-bottom: 50px;
+        }
+
+        .contact-form-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(46, 125, 50, 0.2);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3em;
+            font-weight: 500;
+            color: #1b5e20;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            font-family: 'Lato', sans-serif;
+            padding: 15px;
+            border: 2px solid rgba(46, 125, 50, 0.2);
+            border-radius: 10px;
+            font-size: 1em;
+            color: #2e7d32;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-submit-btn {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2em;
+            font-weight: 600;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #4caf50, #66bb6a);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+            margin-top: 10px;
+        }
+
+        .form-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(46, 125, 50, 0.4);
+            background: linear-gradient(135deg, #66bb6a, #81c784);
+        }
+
+        .form-submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .form-message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: center;
+            font-family: 'Lato', sans-serif;
+            font-size: 1em;
+            display: none;
+        }
+
+        .form-message.success {
+            background: rgba(76, 175, 80, 0.2);
+            color: #2e7d32;
+            border: 2px solid #4caf50;
+            display: block;
+        }
+
+        .form-message.error {
+            background: rgba(244, 67, 54, 0.2);
+            color: #c62828;
+            border: 2px solid #f44336;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            margin-top: 50px;
+            box-shadow: 0 8px 32px rgba(46, 125, 50, 0.1);
+        }
+
+        footer p {
+            font-family: 'Cormorant Garamond', serif;
+            color: #558b2f;
+            font-size: 1.2em;
+        }
+
+        /* Ripple effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(0);
+            animation: ripple-animation 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 255, 248, 0.98) 100%);
+            margin: auto;
+            padding: 40px;
+            border-radius: 25px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.4s ease;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 35px;
+            font-weight: bold;
+            color: #1b5e20;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg) scale(1.2);
+        }
+
+        .modal-image {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            color: #1b5e20;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .modal-description {
+            font-family: 'Lato', sans-serif;
+            font-size: 1.1em;
+            color: #558b2f;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            font-weight: 600;
+            color: #ffd700;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .section-title {
+                font-size: 2.5em;
+            }
+
+            .interior-section h2 {
+                font-size: 2em;
+            }
+
+            .logo {
+                max-width: 300px;
+            }
+
+            .menu-grid,
+            .bebidas-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .contact-buttons {
+                bottom: 20px;
+                left: 20px;
+                gap: 12px;
+            }
+
+            .contact-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+                border-width: 2px;
+            }
+
+            .modal-content {
+                padding: 30px 20px;
+            }
+
+            .modal-title {
+                font-size: 2em;
+            }
+
+            .contact-form-container {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+
+            .logo {
+                max-width: 250px;
+            }
+
+            .contact-buttons {
+                bottom: 15px;
+                left: 15px;
+                gap: 10px;
+            }
+
+            .contact-btn {
+                width: 55px;
+                height: 55px;
+                font-size: 20px;
+                border-width: 2px;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-background">
+        <div class="floating-shape shape1"></div>
+        <div class="floating-shape shape2"></div>
+        <div class="floating-shape shape3"></div>
+        <div class="floating-shape shape4"></div>
+        <div class="golden-sparkle sparkle1"></div>
+        <div class="golden-sparkle sparkle2"></div>
+        <div class="golden-sparkle sparkle3"></div>
+        <div class="golden-sparkle sparkle4"></div>
+        <div class="golden-sparkle sparkle5"></div>
+        <div class="golden-sparkle sparkle6"></div>
+        <div class="golden-sparkle sparkle7"></div>
+        <div class="golden-sparkle sparkle8"></div>
+        <div class="golden-sparkle sparkle9"></div>
+        <div class="golden-sparkle sparkle10"></div>
+        <div class="golden-sparkle sparkle11"></div>
+        <div class="golden-sparkle sparkle12"></div>
+        <div class="golden-sparkle sparkle13"></div>
+        <div class="golden-sparkle sparkle14"></div>
+        <div class="golden-sparkle sparkle15"></div>
+        <div class="plant plant1"></div>
+        <div class="plant plant2"></div>
+        <div class="plant plant3"></div>
+        <div class="plant plant4"></div>
+        <div class="plant plant5"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <img src="https://res.cloudinary.com/di56jqeic/image/upload/v1762610483/Gemini_Generated_Image_ygeyqwygeyqwygey_hev5oa.png" alt="Logo Gaufre Douceur" class="logo">
+            <h1>Gaufre Douceur</h1>
+            <p class="subtitle">Sabores que endulzan tu día</p>
+        </header>
+
+        <section class="hero">
+            <img src="https://res.cloudinary.com/di56jqeic/image/upload/v1762609523/Gemini_Generated_Image_mzwcwwmzwcwwmzwc_wzzhd4.png" alt="Fachada del restaurante">
+        </section>
+
+        <section class="interior-section fade-in">
+            <h2>Nuestro Ambiente</h2>
+            <div class="interior-image">
+                <img src="https://res.cloudinary.com/di56jqeic/image/upload/v1762609508/Gemini_Generated_Image_3le7t13le7t13le7_s5zauk.png" alt="Interior del restaurante">
+            </div>
+        </section>
+
+        <section class="menu-section fade-in">
+            <h2 class="section-title">Platos Dulces</h2>
+            <div class="menu-grid">
+                <div class="menu-item" data-title="Aurora Matutina" data-description="Dulce" data-price="$8.50" data-image="https://res.cloudinary.com/di56jqeic/image/upload/v1762610496/Gemini_Generated_Image_jj2f77jj2f77jj2f_cbmuhp.png">
+                    <img src="https://res.cloudinary.com/di56jqeic/image/upload/v1762610496/Gemini_Generated_Image_jj2f77jj2f77jj2f_cbmuhp.png" alt="Aurora Matutina">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">Aurora Matutina</div>
+                        <div class="menu-item-description">Dulce</div>
+                        <div class="menu-item-price">$8.50</div>
+                    </div>
+                </div>
+                <div class="menu-item" data-title="Jardín Encantado" data-description="Dulce" data-price="$10.00" data-image="https://res.cloudinary.com/di56jqeic/image/upload/v1762610502/Gemini_Generated_Image_le8763le8763le87_rujp6n.png">
+                    <img src="https://res.cloudinary.com/di56jqeic/image/upload/v1762610502/Gemini_Generated_Image_le8763le8763le87_rujp6n.png" alt="Jardín Encantado">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">Jardín Encantado</div>
+                        <div class="menu-item-description">Dulce</div>
+                        <div class="menu-item-price">$10.00</div>
+                    </div>
+                </div>
+                <div class="menu-item" data-title="Noche Estrellada" data-description="Dulce" data-price="$11.50" data-image="https://res.cloudinary.com/di56jqeic/image/upload/v1762610543/Gemini_Generated_Image_qxda8mqxda8mqxda_xpjrvi.png">
+                    <img src="https://res.cloudinary.com/di56jqeic/image/upload/v1762610543/Gemini_Generated_Image_qxda8mqxda8mqxda_xpjrvi.png" alt="Noche Estrellada">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">Noche Estrellada</div>
+                        <div class="menu-item-description">Dulce</div>
+                        <div class="menu-item-price">$11.50</div>
+                    </div>
+                </div>
+                <div class="menu-item" data-title="Caramelo Brillante" data-description="Dulce" data-price="$12.00" data-image="https://res.cloudinary.com/di56jqeic/image/upload/v1762610529/Gemini_Generated_Image_9k1h329k1h329k1h_ql7z3p.png">
+                    <img src="https://res.cloudinary.com/di56jqeic/image/upload/v1762610529/Gemini_Generated_Image_9k1h329k1h329k1h_ql7z3p.png" alt="Caramelo Brillante">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">Caramelo Brillante</div>
+                        <div class="menu-item-description">Dulce</div>
+                        <div class="menu-item-price">$12.00</div>
+                    </div>
+                </div>
+                <div class="menu-item" data-title="Paraíso Tropical" data-description="Dulce" data-price="$10.50" data-image="https://res.cloudinary.com/di56jqeic/image/upload/v1762610515/Gemini_Generated_Image_l0fe0rl0fe0rl0fe_v04ydh.png">
+                    <img src="https://res.cloudinary.com/di56jqeic/image/upload/v1762610515/Gemini_Generated_Image_l0fe0rl0fe0rl0fe_v04ydh.png" alt="Paraíso Tropical">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">Paraíso Tropical</div>
+                        <div class="menu-item-description">Dulce</div>
+                        <div class="menu-item-price">$10.50</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section fade-in">
+            <h2 class="section-title">Platos Salados</h2>
+            <div class="menu-grid">
+                <div class="menu-item" data-title="Terciopelo Real" data-description="Salado" data-price="$13.00" data-image="https://res.cloudinary.com/di56jqeic/image/upload/v1762610552/Gemini_Generated_Image_thfskythfskythfs_s0di0s.png">
+                    <img src="https://res.cloudinary.com/di56jqeic/image/upload/v1762610552/Gemini_Generated_Image_thfskythfskythfs_s0di0s.png" alt="Terciopelo Real">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">Terciopelo Real</div>
+                        <div class="menu-item-description">Salado</div>
+                        <div class="menu-item-price">$13.00</div>
+                    </div>
+                </div>
+                <div class="menu-item" data-title="Brisa Marina" data-description="Salado" data-price="$12.50" data-image="https://res.cloudinary.com/di56jqeic/image/upload/v1762610563/Gemini_Generated_Image_lnctbqlnctbqlnct_uckjtk.png">
+                    <img src="https://res.cloudinary.com/di56jqeic/image/upload/v1762610563/Gemini_Generated_Image_lnctbqlnctbqlnct_uckjtk.png" alt="Brisa Marina">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">Brisa Marina</div>
+                        <div class="menu-item-description">Salado</div>
+                        <div class="menu-item-price">$12.50</div>
+                    </div>
+                </div>
+                <div class="menu-item" data-title="Sueño Mediterráneo" data-description="Salado" data-price="$13.50" data-image="https://res.cloudinary.com/di56jqeic/image/upload/v1762610581/Gemini_Generated_Image_azioxjazioxjazio_ff91lt.png">
+                    <img src="https://res.cloudinary.com/di56jqeic/image/upload/v1762610581/Gemini_Generated_Image_azioxjazioxjazio_ff91lt.png" alt="Sueño Mediterráneo">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">Sueño Mediterráneo</div>
+                        <div class="menu-item-description">Salado</div>
+                        <div class="menu-item-price">$13.50</div>
+                    </div>
+                </div>
+                <div class="menu-item" data-title="Cremoso Deluxe" data-description="Salado" data-price="$11.00" data-image="https://res.cloudinary.com/di56jqeic/image/upload/v1762610612/Gemini_Generated_Image_v382bkv382bkv382_b1uuuq.png">
+                    <img src="https://res.cloudinary.com/di56jqeic/image/upload/v1762610612/Gemini_Generated_Image_v382bkv382bkv382_b1uuuq.png" alt="Cremoso Deluxe">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">Cremoso Deluxe</div>
+                        <div class="menu-item-description">Salado</div>
+                        <div class="menu-item-price">$11.00</div>
+                    </div>
+                </div>
+                <div class="menu-item" data-title="Oro Real" data-description="Salado" data-price="$15.00" data-image="https://res.cloudinary.com/di56jqeic/image/upload/v1762610707/Gemini_Generated_Image_jj2f77jj2f77jj2f_fzvjot.png">
+                    <img src="https://res.cloudinary.com/di56jqeic/image/upload/v1762610707/Gemini_Generated_Image_jj2f77jj2f77jj2f_fzvjot.png" alt="Oro Real">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">Oro Real</div>
+                        <div class="menu-item-description">Salado</div>
+                        <div class="menu-item-price">$15.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bebidas-section fade-in">
+            <h2 class="section-title">Bebidas</h2>
+            <div class="bebidas-grid">
+                <div class="bebida-item" data-title="Brisa de Arándanos" data-description="Bebida refrescante de arándanos" data-price="$5.50" data-image="https://res.cloudinary.com/di56jqeic/image/upload/v1762611806/Gemini_Generated_Image_c0xzifc0xzifc0xz_c95rib.png">
+                    <img src="https://res.cloudinary.com/di56jqeic/image/upload/v1762611806/Gemini_Generated_Image_c0xzifc0xzifc0xz_c95rib.png" alt="Brisa de Arándanos">
+                    <div class="bebida-item-content">
+                        <div class="bebida-item-title">Brisa de Arándanos</div>
+                        <div class="bebida-item-description">Bebida refrescante de arándanos</div>
+                        <div class="bebida-item-price">$5.50</div>
+                    </div>
+                </div>
+                <div class="bebida-item" data-title="Esencia de Frutos Rojos" data-description="Bebida de frutos rojos" data-price="$5.50" data-image="https://res.cloudinary.com/di56jqeic/image/upload/v1762611800/Gemini_Generated_Image_mz9xsjmz9xsjmz9x_xozr8e.png">
+                    <img src="https://res.cloudinary.com/di56jqeic/image/upload/v1762611800/Gemini_Generated_Image_mz9xsjmz9xsjmz9x_xozr8e.png" alt="Esencia de Frutos Rojos">
+                    <div class="bebida-item-content">
+                        <div class="bebida-item-title">Esencia de Frutos Rojos</div>
+                        <div class="bebida-item-description">Bebida de frutos rojos</div>
+                        <div class="bebida-item-price">$5.50</div>
+                    </div>
+                </div>
+                <div class="bebida-item" data-title="Pasión de Maracuyá" data-description="Bebida tropical de maracuyá" data-price="$5.50" data-image="https://res.cloudinary.com/di56jqeic/image/upload/v1762611914/Gemini_Generated_Image_a8fjxea8fjxea8fj_h9xr3g.png">
+                    <img src="https://res.cloudinary.com/di56jqeic/image/upload/v1762611914/Gemini_Generated_Image_a8fjxea8fjxea8fj_h9xr3g.png" alt="Pasión de Maracuyá">
+                    <div class="bebida-item-content">
+                        <div class="bebida-item-title">Pasión de Maracuyá</div>
+                        <div class="bebida-item-description">Bebida tropical de maracuyá</div>
+                        <div class="bebida-item-price">$5.50</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-form-section fade-in">
+            <h2 class="section-title">Contáctanos</h2>
+            <div class="contact-form-container">
+                <form class="contact-form" action="https://formspree.io/f/movyepkl" method="POST" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nombre</label>
+                        <input type="text" id="name" name="name" required placeholder="Tu nombre">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico</label>
+                        <input type="email" id="email" name="email" required placeholder="tu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Asunto</label>
+                        <input type="text" id="subject" name="subject" required placeholder="Asunto del mensaje">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensaje</label>
+                        <textarea id="message" name="message" required placeholder="Escribe tu mensaje aquí..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit-btn">Enviar Mensaje</button>
+                    <div id="formMessage" class="form-message"></div>
+                </form>
+            </div>
+        </section>
+
+        <footer class="fade-in">
+            <p>© 2024 Gaufre Douceur - Todos los derechos reservados</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Visítanos y disfruta de nuestros deliciosos platos</p>
+        </footer>
+    </div>
+
+    <!-- Modal -->
+    <div id="itemModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <img id="modalImage" class="modal-image" src="" alt="">
+            <h2 id="modalTitle" class="modal-title"></h2>
+            <p id="modalDescription" class="modal-description"></p>
+            <div id="modalPrice" class="modal-price"></div>
+        </div>
+    </div>
+
+    <div class="contact-buttons">
+        <a href="mailto:pedidos@gaufredouceur.com?subject=Pedido%20Gaufre%20Douceur" class="contact-btn email-btn" title="Enviar correo">
+            <span>✉️</span>
+        </a>
+        <a href="https://wa.me/1234567890?text=Hola,%20me%20gustaría%20hacer%20un%20pedido" class="contact-btn whatsapp-btn" target="_blank" title="Contactar por WhatsApp">
+            <span>💬</span>
+        </a>
+    </div>
+
+    <script>
+        // Modal functionality
+        const modal = document.getElementById('itemModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalPrice = document.getElementById('modalPrice');
+        const closeModal = document.querySelector('.close-modal');
+
+        // Open modal when clicking on menu items
+        document.querySelectorAll('.menu-item, .bebida-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const title = this.getAttribute('data-title');
+                const description = this.getAttribute('data-description');
+                const price = this.getAttribute('data-price');
+                const image = this.getAttribute('data-image');
+
+                modalImage.src = image;
+                modalImage.alt = title;
+                modalTitle.textContent = title;
+                modalDescription.textContent = description;
+                modalPrice.textContent = price;
+
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Close modal with ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for better UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Enhanced parallax effect to hero image
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero img');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px) scale(${1 + scrolled * 0.0001})`;
+            }
+        });
+
+        // Add interactive hover effects with 3D transform
+        document.querySelectorAll('.menu-item, .bebida-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            });
+
+            item.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                this.style.transform = `translateY(-15px) scale(1.02) perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1) perspective(1000px) rotateX(0) rotateY(0)';
+            });
+        });
+
+        // Dynamic background color shift with smooth transition
+        let colorIndex = 0;
+        const colors = [
+            'linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%)',
+            'linear-gradient(135deg, #f1f8e9 0%, #dcedc8 50%, #c5e1a5 100%)',
+            'linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 50%, #80cbc4 100%)'
+        ];
+
+        setInterval(() => {
+            document.body.style.transition = 'background 3s ease';
+            document.body.style.background = colors[colorIndex];
+            colorIndex = (colorIndex + 1) % colors.length;
+        }, 12000);
+
+        // Add ripple effect to contact buttons
+        document.querySelectorAll('.contact-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Add loading animation for images
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('load', function() {
+                this.style.opacity = '1';
+                this.style.transition = 'opacity 0.5s ease';
+            });
+            
+            img.style.opacity = '0';
+        });
+
+        // Smooth page load animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        // Formspree form handling
+        const contactForm = document.getElementById('contactForm');
+        const formMessage = document.getElementById('formMessage');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const submitBtn = contactForm.querySelector('.form-submit-btn');
+                const originalText = submitBtn.textContent;
+                
+                // Disable button and show loading state
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Enviando...';
+                formMessage.style.display = 'none';
+                
+                // Get form data
+                const formData = new FormData(contactForm);
+                
+                try {
+                    const response = await fetch(contactForm.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+                    
+                    if (response.ok) {
+                        formMessage.className = 'form-message success';
+                        formMessage.textContent = '¡Mensaje enviado con éxito! Te responderemos pronto.';
+                        formMessage.style.display = 'block';
+                        contactForm.reset();
+                        
+                        // Scroll to message
+                        formMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    } else {
+                        throw new Error('Error al enviar el formulario');
+                    }
+                } catch (error) {
+                    formMessage.className = 'form-message error';
+                    formMessage.textContent = 'Hubo un error al enviar el mensaje. Por favor, intenta nuevamente.';
+                    formMessage.style.display = 'block';
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }
+            });
+        }
+    </script>
+
+    <!-- Chatbase Chatbot -->
+    <script>
+        (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="SN-KiyvpMx7Xnep0Zi99L";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+    </script>
+</body>
+</html>
